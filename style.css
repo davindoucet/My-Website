@@ -258,3 +258,22 @@ dialog a { color: var(--ice); font-size: 14px; text-decoration: underline; }
   .titlebar h1 { font-size: 38px; }
   #hint { font-size: 10px; max-width: 62%; }
 }
+
+/* Featured acquisition study */
+#deal { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 1.6em; }
+#deal strong { display: block; font-size: 19px; letter-spacing: -.025em; font-weight: 550; }
+#deal .mono { margin-top: 4px; color: #51535b; display: block; font-size: 12px; }
+#deal .deal-play { width: 46px; height: 46px; display: grid; place-content: center; border-radius: 50%; background: var(--blue); position: relative; }
+#deal .deal-play:before { content: ''; border: 7px solid transparent; border-right: none; border-left: 11px solid white; margin-left: 3px; }
+#deal .deal-play:after { content: ''; position: absolute; inset: -1px; border: 1px solid var(--blue); border-radius: 50%; transition: transform .4s, opacity .4s; }
+#deal:is(:hover,:focus-visible) .deal-play:after { transform: scale(1.25); opacity: .35; }
+#deal:is(:hover,:focus-visible), #deal:is(:hover,:focus-visible) .mono { color: var(--blue); }
+@media (max-width:760px) {
+  #deal { margin-bottom: 10px; gap: 11px; }
+  #deal .deal-play { width: 39px; height: 39px; }
+  #deal strong { font-size: 17px; }
+  #deal .mono { font-size: 11px; }
+  .intro { gap: 2.6svh; padding: 2svh 0; }
+  #orbit { width: min(100%,30svh); }
+}
+@media (prefers-reduced-motion: reduce) { #deal .deal-play:after { transition: none; } }
