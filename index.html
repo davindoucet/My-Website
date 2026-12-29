@@ -2,33 +2,183 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Davin Doucet</title>
-  <meta name="description" content="Davin Doucet, Ottawa. Financial modelling and automation in Excel and Python.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Davin Doucet, Ottawa. Financial modelling and data visualization. Explore 36 years of U.S. Treasury yields with Yield Atlas.">
+  <meta name="theme-color" content="#f9f8f4">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script defer src="rates.js"></script>
+  <script defer src="charts.js"></script>
+  <script defer src="bonds.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header>
-    <svg width="52" height="34" viewBox="0 0 52 34" aria-hidden="true">
-      <path fill="none" stroke="currentColor" stroke-width="5" d="M3 3H13a14 14 0 0 1 0 28H3ZM20 3H34a14 14 0 0 1 0 28H20"/>
-    </svg>
-    <button hidden lang="fr" aria-label="Lire en français">FR</button>
-  </header>
-  <main>
-    <section>
-      <h1>Davin Doucet<span>.</span></h1>
-      <p>I build financial models in Excel and use Python to automate the repetitive work.</p>
-      <nav>
-        <a href="https://www.linkedin.com/in/davin-doucet">LinkedIn</a>
-        <a href="https://github.com/davindoucet">GitHub</a>
-      </nav>
+  <div id="home" class="page">
+    <header class="bar">
+      <img src="mark.svg" width="52" height="34" alt="DD">
+      <button class="lang" hidden lang="fr" aria-label="Lire en français">FR</button>
+    </header>
+    <main class="intro">
+      <section>
+        <h1>Davin Doucet<span>.</span></h1>
+        <p data-fr="Je crée des modèles financiers et des outils interactifs pour explorer les marchés.">I build financial models and interactive tools for exploring markets.</p>
+        <nav>
+          <a href="https://www.linkedin.com/in/davin-doucet">LinkedIn</a>
+          <a href="https://github.com/davindoucet">GitHub</a>
+        </nav>
+      </section>
+      <a id="launch" href="#atlas" hidden>
+        <canvas id="orbit" aria-hidden="true"></canvas>
+        <span class="caption">
+          <span class="north" aria-hidden="true">↗</span>
+          <span><strong>Yield Atlas</strong>
+            <span id="preview" class="mono"></span>
+          </span>
+        </span>
+      </a>
+    </main>
+    <footer class="bar mono"><span>Ottawa, Canada</span><span id="clock"></span></footer>
+  </div>
+
+  <main id="atlas" class="page" hidden>
+    <header class="bar">
+      <a class="back" href="#home" aria-label="Davin Doucet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        <span>Davin Doucet</span>
+      </a>
+      <div class="actions">
+        <button id="about" data-fr="Méthode">Methodology</button>
+        <button id="download">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
+          CSV
+        </button>
+        <button class="lang" lang="fr" aria-label="Lire en français">FR</button>
+      </div>
+    </header>
+    <div class="titlebar">
+      <h1 tabindex="-1">Yield Atlas<span>.</span></h1>
+      <p data-fr="Courbes de taux du Trésor américain">U.S. Treasury yield curves</p>
+      <button id="stress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+        <span data-fr="Simuler un choc">Stress test bonds</span>
+      </button>
+    </div>
+    <div class="workspace">
+      <section id="landscape">
+        <div class="plot">
+          <canvas id="field" aria-hidden="true"></canvas>
+          <canvas id="focus" aria-hidden="true"></canvas>
+        </div>
+        <div class="plotbar">
+          <span class="mono" id="hint"></span>
+          <div id="perspective">
+            <button id="tilt" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+              <span data-fr="Vue de face">Front view</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="snapshot">
+        <div class="bar">
+          <h2 id="month"></h2>
+          <button id="pin" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 4 9 9m-8-8-5 6-4 1 9 9 1-4 6-5M8 17l-6 6"/></svg>
+            <span data-fr="Comparer">Compare</span>
+          </button>
+        </div>
+        <div class="comparison" hidden>
+          <div id="against" class="mono"></div>
+          <button id="swap" data-fr="Inverser">Swap</button>
+        </div>
+        <div class="detail">
+          <canvas id="curve" aria-hidden="true"></canvas>
+          <span id="tooltip" class="mono" hidden></span>
+        </div>
+        <dl>
+          <div><dt data-fr="2 ans">2-year</dt><dd id="two"></dd></div>
+          <div><dt data-fr="10 ans">10-year</dt><dd id="ten"></dd></div>
+          <div><dt data-fr="Écart 10 – 2">10Y − 2Y</dt><dd id="spread"></dd></div>
+        </dl>
+        <div class="insight">
+          <h3 id="state"></h3>
+          <p id="note"></p>
+        </div>
+        <details id="data"><summary data-fr="Voir les taux">View rates</summary><table></table></details>
+      </section>
+    </div>
+    <section class="controls">
+      <div class="legend mono"><span data-fr="Écart 10 ans − 2 ans">10Y − 2Y spread</span><span data-fr="Inversion">Inversion</span></div>
+      <div class="player">
+        <div class="transport">
+          <button id="play" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4 20 12 7 20Z"/></svg>
+          </button>
+          <button id="speed" class="mono">1×</button>
+        </div>
+        <div id="track">
+          <canvas id="timeline" aria-hidden="true"></canvas>
+          <input type="range" id="scrub" min="0" max="442" value="401" step="1" aria-label="Month">
+        </div>
+      </div>
+      <div class="jumps">
+        <span class="mono" data-fr="Repères">Jump to</span>
+        <button id="steep" data-fr="Pente maximale">Widest spread</button>
+        <button id="low" data-fr="Creux du 10 ans">10Y low</button>
+        <button id="inverted" data-fr="Inversion maximale">Deepest inversion</button>
+        <button id="latest" data-fr="Dernier mois">Latest month</button>
+      </div>
     </section>
-    <svg class="print" viewBox="-215 -215 430 430" aria-hidden="true"></svg>
+    <footer class="bar mono">
+      <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener" data-fr="Trésor américain ↗">U.S. Treasury ↗</a>
+      <span data-fr="Fins de mois · janv. 1990 – nov. 2026">Month ends · Jan 1990 – Nov 2026</span>
+    </footer>
   </main>
-  <footer>
-    <span>Ottawa, Canada</span>
-    <span id="clock"></span>
-  </footer>
+
+  <dialog id="lab" aria-labelledby="labTitle">
+    <div class="bar">
+      <h2 id="labTitle" data-fr="Choc de taux">Rate shock</h2>
+      <form method="dialog"><button aria-label="Close">×</button></form>
+    </div>
+    <p id="scenario"></p>
+    <div class="bar">
+      <label for="shock" data-fr="Variation des taux">Yield change</label>
+      <output id="delta" for="shock"></output>
+    </div>
+    <div id="prices"><canvas id="reprice" aria-hidden="true"></canvas></div>
+    <input id="shock" type="range" min="-200" max="200" value="100" step="1">
+    <div class="bar mono"><span data-fr="−200 pb">−200 bp</span><span>0</span><span data-fr="+200 pb">+200 bp</span></div>
+    <div id="results">
+      <div><h3 data-fr="2 ans">2-year</h3><span id="shortYield" class="mono"></span>
+        <strong id="shortPrice"></strong><span id="shortChange"></span>
+      </div>
+      <div><h3 data-fr="10 ans">10-year</h3><span id="longYield" class="mono"></span>
+        <strong id="longPrice"></strong><span id="longChange"></span>
+      </div>
+    </div>
+    <p id="impact"></p>
+    <details>
+      <summary data-fr="Calcul du prix">How pricing works</summary>
+      <p data-fr="Les coupons fixes correspondent aux taux au pair du mois choisi. Pour chaque obligation, j’actualise les coupons semestriels et le capital au nouveau taux actuariel, avec capitalisation semestrielle. Le choc est instantané et parallèle. Les taux simulés peuvent être négatifs. Le modèle exclut les frais et les intérêts courus.">Each hypothetical bond pays a fixed coupon equal to its starting par yield. I discount each semiannual coupon and the principal at that bond’s new yield to maturity, compounded twice a year. Both yields move instantly by the same amount, even if a simulated yield turns negative. The model excludes fees and accrued interest.</p>
+      <a href="https://www.sec.gov/investor/alerts/ib_interestraterisk.pdf" target="_blank" rel="noopener" data-fr="Risque de taux · SEC ↗">Interest rate risk · SEC ↗</a>
+    </details>
+  </dialog>
+
+  <dialog id="method" aria-labelledby="methodTitle">
+    <div class="bar">
+      <h2 id="methodTitle" data-fr="Lire le graphique">Reading the atlas</h2>
+      <form method="dialog"><button aria-label="Close">×</button></form>
+    </div>
+    <p data-fr="Chaque ligne transversale relie huit taux au pair du Trésor américain, de 3 mois à 10 ans. La hauteur représente le taux annuel. Le temps se lit de gauche à droite et les échéances sont espacées uniformément, de l’avant vers l’arrière.">Each cross-section connects eight U.S. Treasury par yields, from 3 months to 10 years. Height shows annual yield. Time runs left to right. Maturities are spaced evenly from front to back.</p>
+    <p data-fr="L’écart est le taux à 10 ans moins le taux à 2 ans. Un point de base (pb) vaut 0,01 point de pourcentage. Les segments orange de la frise indiquent un écart négatif. Les records portent uniquement sur les 443 fins de mois.">The spread is the 10-year yield minus the 2-year yield. One basis point (bp) is 0.01 percentage points. Orange sections on the timeline mark negative spreads. Records refer only to these 443 month ends.</p>
+    <p data-fr="Choisissez un mois, puis « Comparer » pour le garder en pointillé. Déplacez le curseur ou utilisez les flèches du clavier pour sélectionner un autre mois. L’animation parcourt six mois par seconde à vitesse normale.">Select a month, then choose Compare to keep it as a dashed line. Move the slider or use its arrow keys to pick another month. Playback advances six months per second at 1×.</p>
+    <p data-fr="Les observations proviennent du dernier jour publié de chaque mois, de janvier 1990 à novembre 2026. Les lignes reliant les échéances sont lissées pour faciliter la lecture. Les chiffres affichés sont ceux du Trésor. La sculpture d’accueil est artistique.">This historical snapshot uses the last published observation of each month from January 1990 through November 2026. The lines between maturities are smoothed for display. Readouts use the original rates. The homepage sculpture is decorative.</p>
+    <nav>
+      <a href="https://home.treasury.gov/interest-rates-data-csv-archive/" target="_blank" rel="noopener" data-fr="Archives 1990–2024">Archive 1990–2024</a>
+      <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2025" target="_blank" rel="noopener">2025</a>
+      <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026" target="_blank" rel="noopener">2026</a>
+    </nav>
+  </dialog>
 </body>
 </html>
