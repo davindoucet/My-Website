@@ -1,3 +1,7 @@
+[![Yield Atlas · U.S. Treasury yield curves](cover.svg)](https://davindoucet.com/#atlas)
+
+[**Open Yield Atlas ↗**](https://davindoucet.com/#atlas) · [Portfolio](https://davindoucet.com/) · [Payoff](https://davindoucet.github.io/Finance-Calculator/) · [Daymark](https://davindoucet.com/daymark/)
+
 # Yield Atlas
 
 A bilingual portfolio and interactive study of U.S. Treasury yields by Davin Doucet.
@@ -23,3 +27,7 @@ Run `python3 tools/build_rates.py` to regenerate `rates.js` from Treasury CSVs. 
 Each hypothetical USD 10,000 bond starts at par on a coupon date. The nominal annual coupon equals the observed par yield for that maturity. For each shock, discount the original semiannual coupons and final principal at the shocked annual yield divided by two. A zero shock returns par. The implementation works at zero or negative simulated yields. The scenario is instantaneous, with no accrued interest, taxes, fees, credit spread changes, or passage of time. It illustrates sensitivity to interest rates and does not model a realized investment return. See [TreasuryDirect](https://www.treasurydirect.gov/marketable-securities/treasury-notes/) and the [SEC bulletin on interest rate risk](https://www.sec.gov/investor/alerts/ib_interestraterisk.pdf).
 
 Run `node tools/check.mjs` to verify the sample, interpolation bounds, and both bond prices for every integer shock between −200 and +200 basis points against an independent annuity calculation.
+
+## Companion project
+
+The [Daymark demo](daymark/) is served from this domain. Its source of record and scheduling tests live in [calendar-task-scheduler](https://github.com/davindoucet/calendar-task-scheduler/tree/main/frontend/public/daymark). To update the demo, copy that directory into this repository's `daymark/` directory.

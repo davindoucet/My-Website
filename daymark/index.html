@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daymark · Davin Doucet</title>
+    <meta
+      name="description"
+      content="Plan a day on a 24-hour dial. Fit tasks into free time, move them around and export your calendar."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="time.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="https://davindoucet.com" class="brand"
+        ><svg viewBox="0 0 52 34" aria-hidden="true">
+          <path d="M3 3H13a14 14 0 0 1 0 28H3ZM20 3H34a14 14 0 0 1 0 28H20" /></svg
+        >Davin Doucet</a
+      >
+      <nav><button id="help">How it works</button><button id="export">Export .ics ↓</button></nav>
+    </header>
+    <main>
+      <div class="title">
+        <h1>Daymark<span>.</span></h1>
+        <div class="switch">
+          <button id="demo">Example</button><button id="mine">My planner</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="visual">
+          <div id="face">
+            <canvas
+              id="dial"
+              aria-label="24-hour day dial. Use the agenda to edit any time block."
+            ></canvas>
+            <div id="readout"><small></small><strong></strong><span></span></div>
+          </div>
+          <div class="legend"><span>Focus</span><span>Meetings</span><span>Personal</span></div>
+          <p id="hint" role="status"></p>
+        </section>
+        <section class="planner">
+          <div class="row">
+            <button id="date"><span id="heading"></span> <span aria-hidden="true">⌄</span></button>
+            <input type="date" aria-label="Go to date" id="picker" tabindex="-1" />
+            <div class="step">
+              <button id="prev" aria-label="Previous week">‹</button
+              ><button id="today">Today</button><button id="next" aria-label="Next week">›</button>
+            </div>
+          </div>
+          <div id="week"></div>
+          <form id="quick">
+            <input
+              id="entry"
+              type="text"
+              maxlength="100"
+              placeholder="Gym at 6pm for 45m"
+              aria-label="New task and optional time"
+            />
+            <button id="add" aria-label="Add task">+</button>
+          </form>
+          <div class="row sub"><span id="status"></span><button id="action"></button></div>
+          <div id="list"></div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span id="local"></span
+      ><a href="https://github.com/davindoucet/calendar-task-scheduler">Source code ↗</a>
+    </footer>
+    <dialog id="edit">
+      <form id="task">
+        <div class="row">
+          <h2>Time block</h2>
+          <button type="button" class="close" aria-label="Close">×</button>
+        </div>
+        <label>Task<input id="name" required maxlength="100" pattern=".*\S.*" /></label>
+        <label>Date<input id="day" type="date" min="1900-01-01" max="9999-12-31" required /></label>
+        <div class="pair">
+          <label>Start<input id="start" type="time" required step="60" /></label>
+          <label>Minutes<input id="duration" type="number" min="1" max="1440" required /></label>
+        </div>
+        <label
+          >Category<select id="category">
+            <option>Focus</option>
+            <option>Meetings</option>
+            <option>Personal</option>
+          </select></label
+        >
+        <div class="row">
+          <button id="fit" type="button">Find an opening</button
+          ><button id="remove" type="button">Delete</button>
+        </div>
+        <p id="warning" role="alert"></p>
+        <button id="save">Save block</button>
+      </form>
+    </dialog>
+    <dialog id="manual">
+      <div class="row">
+        <h2>Plan your day</h2>
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <p>
+        Each spoke represents five minutes. Hover over a band to see the task. Drag it around the
+        clock in 15-minute steps, or open its agenda entry to edit it. Select an empty hour to add a
+        block.
+      </p>
+      <p>
+        Type “Read tomorrow at 8am for 30m” or “Review budget for 1h”. Without a time, Daymark finds
+        the first opening between 08:00 and 20:00 on the selected day, starting from now for today.
+        Explicit times can be outside this window. Conflicting tasks open the editor.
+      </p>
+      <p>
+        Example days reset when you reload. My planner stays in this browser on this device. The two
+        schedules are independent. Export downloads the selected day in local wall time for import
+        into your calendar.
+      </p>
+    </dialog>
+  </body>
+</html>
