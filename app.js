@@ -26,7 +26,7 @@ const link = () => '#atlas/'+key(index)+(pin===null?'':'/'+key(pin));
 
 function clock() {
   $('#clock').textContent = new Intl.DateTimeFormat(language(), {
-    timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+    hour:'2-digit',minute:'2-digit',hourCycle:'h23'
   }).format(new Date());
 }
 
