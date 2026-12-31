@@ -36,3 +36,10 @@ assert.deepEqual(simulation().p, simulation().p);
 eq(simulation().win, 0.056);
 assert(b.years[0].delta < 0 && b.years[2].delta > 0);
 console.log("Data and financial checks passed for 48 cases and 10,000 seeded draws.");
+
+// Isolate integration costs with no synergies and a 40% then 60% payment schedule.
+const noGains = { buys: 0, admin: 0, cross: 0, w: 0.10, tax: 0.25, i1: 0.40 };
+const costOnly = model({ ...noGains, integration: 30 });
+const costPV = 0.75 * (12 / 1.10 + 18 / 1.10 ** 2);
+eq(costOnly.sy, -costPV);
+eq(model({ ...noGains, integration: 0 }).npv - costOnly.npv, costPV);
