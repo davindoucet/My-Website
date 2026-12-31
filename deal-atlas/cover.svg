@@ -15,8 +15,7 @@ text{font-family:Arial,sans-serif;fill:#f1efe5}
 </style>
 <defs><radialGradient id="bg" cx=".75" cy=".43" r=".64"><stop stop-color="#162a31"/><stop offset="1" stop-color="#0a1013"/></radialGradient></defs>
 <rect width="1000" height="252" rx="18" fill="url(#bg)"/>
-<path d="M45 51h25" stroke="#ffae7c" stroke-width="1.6"/>
-<text x="83" y="56" class="flag">INTERACTIVE M&amp;A STUDY   /   FY2025</text>
+<text x="46" y="56" class="flag">INTERACTIVE M&amp;A STUDY   /   FY2025</text>
 <text x="42" y="140" class="title">Deal Atlas<tspan fill="#ffac75">.</tspan></text>
 <text x="46" y="196" class="sub">Should Graco acquire Gorman-Rupp?</text>
 <text class="axis" x="578" y="50" style="fill:#8bdfdc">GGG</text>
